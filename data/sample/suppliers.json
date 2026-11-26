@@ -1,0 +1,29 @@
+[
+  {
+    "id": "SUP-001",
+    "name": "Northstar Packaging Co.",
+    "summary": "Synthetic supplier example for packaging materials.",
+    "capabilities": ["corrugated packaging", "custom cartons"],
+    "certifications": ["ISO 9001 (sample claim; not verified)"],
+    "evidenceStatus": "demo-only",
+    "riskNotes": ["Sample record; validate all claims before any real use."]
+  },
+  {
+    "id": "SUP-002",
+    "name": "Evergreen Supply Works",
+    "summary": "Synthetic supplier example for general sourcing exercises.",
+    "capabilities": ["general merchandise", "light assembly"],
+    "certifications": [],
+    "evidenceStatus": "demo-only",
+    "riskNotes": ["Sample record; validate all claims before any real use."]
+  },
+  {
+    "id": "SUP-003",
+    "name": "BlueRiver Industrial Partners",
+    "summary": "Synthetic supplier example for industrial components.",
+    "capabilities": ["industrial components", "technical documentation"],
+    "certifications": ["Sample compliance document only; not verified"],
+    "evidenceStatus": "demo-only",
+    "riskNotes": ["Sample record; validate all claims before any real use."]
+  }
+]
