@@ -266,8 +266,11 @@ export function createSourcingBriefRecord(input, options = {}) {
   }
 
   const nowIso = options.nowIso || new Date().toISOString();
+  // Always generate a fresh collision-resistant ID on creation so a
+  // caller-supplied `id` can never overwrite an existing KVS record.
   const brief = {
     ...validation.normalized,
+    id: generateBriefId(),
     createdAt: nowIso,
     updatedAt: nowIso,
     isSynthetic: true

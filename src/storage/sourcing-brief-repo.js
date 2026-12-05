@@ -40,20 +40,21 @@ function sortBriefs(briefs) {
 
 /**
  * Queries all Sourcing Briefs from Forge KVS using WhereConditions.beginsWith().
- * Paginates with nextCursor and deduplicates by brief ID to safely handle
- * eventual consistency across pages.
+ * Paginates with nextCursor (at Forge KVS max limit of 20 per page) and
+ * deduplicates by brief ID to safely handle eventual consistency across pages.
  *
+ * @param {object} [kvsClient] Optional KVS client override for unit testing
  * @returns {Promise<object[]>}
  */
-export async function listBriefs() {
+export async function listBriefs(kvsClient = kvs) {
   const byId = new Map();
   let cursor;
 
   do {
-    let query = kvs
+    let query = kvsClient
       .query()
       .where('key', WhereConditions.beginsWith(BRIEF_KEY_PREFIX))
-      .limit(50);
+      .limit(20);
 
     if (cursor) {
       query = query.cursor(cursor);

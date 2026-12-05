@@ -139,3 +139,17 @@ test('getSyntheticDemoBriefs returns valid synthetic demo records', () => {
     assert.equal(check.valid, true);
   }
 });
+
+test('createSourcingBriefRecord ignores caller-supplied id to prevent overwriting existing records', () => {
+  const result = createSourcingBriefRecord(
+    {
+      ...BASE_VALID_INPUT,
+      id: 'SB-DEMO-001'
+    },
+    { referenceDateStr: '2026-12-04' }
+  );
+
+  assert.equal(result.ok, true);
+  assert.notEqual(result.brief.id, 'SB-DEMO-001');
+  assert.match(result.brief.id, /^SB-\d{8}-[A-F0-9]{8}$/);
+});
