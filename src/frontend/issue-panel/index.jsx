@@ -25,7 +25,8 @@ import ForgeReconciler, {
   TagGroup,
   Text,
   TextArea,
-  Textfield
+  Textfield,
+  useProductContext
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
@@ -64,7 +65,10 @@ function extractInputValue(eventOrValue) {
 }
 
 const App = () => {
+  const productContext = useProductContext();
+  const contextIssueKey = String(productContext?.extension?.issue?.key || '').trim().toUpperCase();
   const [issueKey, setIssueKey] = useState('');
+  const activeIssueKey = issueKey || contextIssueKey;
   const [linkedBriefs, setLinkedBriefs] = useState([]);
   const [availableBriefs, setAvailableBriefs] = useState([]);
   const [selectedLinkOption, setSelectedLinkOption] = useState(null);
@@ -134,7 +138,7 @@ const App = () => {
       setLinkedBriefs((prev) => [linked, ...prev.filter((b) => b.id !== linked.id)]);
       setAvailableBriefs((prev) => prev.filter((b) => b.id !== linked.id));
       setSelectedLinkOption(null);
-      setSuccessMessage(`Linked ${linked.id} to ${issueKey}.`);
+      setSuccessMessage(`Linked ${linked.id} to ${activeIssueKey}.`);
     } catch (error) {
       setErrorMessage('Unexpected error while linking sourcing brief.');
     } finally {
@@ -171,7 +175,7 @@ const App = () => {
       setQuickForm(INITIAL_QUICK_FORM);
       setShowCreateForm(false);
       setWarningMessages(Array.isArray(response.warnings) ? response.warnings : []);
-      setSuccessMessage(`Created Sourcing Brief ${created.id} linked to ${issueKey}.`);
+      setSuccessMessage(`Created Sourcing Brief ${created.id} linked to ${activeIssueKey}.`);
     } catch (error) {
       setErrorMessage('Unexpected error while creating sourcing brief.');
     } finally {
@@ -202,7 +206,7 @@ const App = () => {
           <Stack space="space.050">
             <Heading size="small">ProcureFlow Sourcing Context</Heading>
             <Text>
-              Issue: <Strong>{issueKey || 'Unknown'}</Strong> | Linked Briefs:{' '}
+              Issue: <Strong>{activeIssueKey || 'Unknown'}</Strong> | Linked Briefs:{' '}
               <Strong>{linkedBriefs.length}</Strong>
             </Text>
           </Stack>
@@ -293,7 +297,7 @@ const App = () => {
                 isDisabled={!selectedLinkOption}
                 onClick={handleLinkBrief}
               >
-                Link to {issueKey}
+                Link to {activeIssueKey}
               </LoadingButton>
             </Stack>
           </Box>
@@ -305,7 +309,7 @@ const App = () => {
             <Form onSubmit={handleQuickCreate}>
               <FormSection>
                 <Stack space="space.150">
-                  <Heading size="small">Create Brief for {issueKey}</Heading>
+                  <Heading size="small">Create Brief for {activeIssueKey}</Heading>
                   <Text>
                     Uses default weighted criteria (Price 40%, Quality &amp; Compliance 35%, Lead
                     Time 25%). Edit criteria anytime in the Global Page workspace.

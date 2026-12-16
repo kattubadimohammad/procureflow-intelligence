@@ -24,3 +24,6 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Atlassian Forge local files
+.forge/

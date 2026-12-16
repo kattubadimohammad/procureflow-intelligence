@@ -36,6 +36,11 @@ import ForgeReconciler, {
   Textfield
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import SupplierDiscoveryTab from './SupplierDiscoveryTab.jsx';
+import SupplierEvaluationTab from './SupplierEvaluationTab.jsx';
+import RfqGenerationTab from './RfqGenerationTab.jsx';
+import QuotationAnalysisTab from './QuotationAnalysisTab.jsx';
+import SupplierSelectionTab from './SupplierSelectionTab.jsx';
 
 /**
  * Default weighted evaluation criteria for new Sourcing Briefs.
@@ -438,6 +443,11 @@ const App = () => {
           <TabList>
             <Tab>Sourcing Briefs ({briefs.length})</Tab>
             <Tab>Create Sourcing Brief</Tab>
+            <Tab>Supplier Discovery</Tab>
+            <Tab>Evaluation &amp; Comparison</Tab>
+            <Tab>RFQ Generation</Tab>
+            <Tab>Quotation Analysis</Tab>
+            <Tab>Human Approval &amp; Selection</Tab>
           </TabList>
 
           <TabPanel>
@@ -739,6 +749,26 @@ const App = () => {
                 </FormFooter>
               </Form>
             </Box>
+          </TabPanel>
+
+          <TabPanel>
+            <SupplierDiscoveryTab briefs={briefs} defaultBriefId={selectedBriefId} />
+          </TabPanel>
+
+          <TabPanel>
+            <SupplierEvaluationTab briefs={briefs} defaultBriefId={selectedBriefId} />
+          </TabPanel>
+
+          <TabPanel>
+            <RfqGenerationTab briefs={briefs} defaultBriefId={selectedBriefId} />
+          </TabPanel>
+
+          <TabPanel>
+            <QuotationAnalysisTab briefs={briefs} defaultBriefId={selectedBriefId} />
+          </TabPanel>
+
+          <TabPanel>
+            <SupplierSelectionTab briefs={briefs} defaultBriefId={selectedBriefId} />
           </TabPanel>
         </Tabs>
       </Stack>
